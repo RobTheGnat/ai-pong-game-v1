@@ -1,0 +1,36 @@
+[gd_scene type="Node2D" format=3]
+
+[node name="Paddle" type="Area2D"]
+script = SubResource("GDScript_1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(15, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -7.5
+offset_top = -40.0
+offset_right = 7.5
+offset_bottom = 40.0
+color = Color.WHITE
+
+[sub_resource type="GDScript" id="GDScript_1"]
+script/source = "extends Area2D
+
+@export var speed = 400
+
+func _ready():
+	position.y = get_viewport().get_visible_rect().size.y / 2
+
+func move_up():
+	position.y = max(position.y - speed * get_physics_process_delta_time(), 40)
+
+func move_down():
+	var viewport_height = get_viewport().get_visible_rect().size.y
+	position.y = min(position.y + speed * get_physics_process_delta_time(), viewport_height - 40)
+
+func get_rect():
+	return Rect2(position - Vector2(7.5, 40), Vector2(15, 80))
+"

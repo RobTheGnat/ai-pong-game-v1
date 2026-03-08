@@ -1,0 +1,46 @@
+# Godot-specific ignores
+.godot/
+.import/
+export.json
+export_presets.cfg
+
+# Compiled Object files
+*.o
+*.os
+*.a
+*.lib
+*.so
+
+# Temporary files
+*~
+*.swp
+*.swo
+*#
+.#*
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build/Export directories
+build/
+dist/
+bin/
+
+# Test artifacts
+*.coverage
+.coverage/
+htmlcov/
+
+# Godot temporary files
+user_data/

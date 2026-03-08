@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout 60 D:/claude/godot/Godot_v4.6.1-stable_win64.exe:*)",
+      "Bash(\"D:\\\\claude\\\\godot\\\\Godot_v4.6.1-stable_win64.exe\" D:\\\\claude\\\\pong:*)"
+    ]
+  }
+}

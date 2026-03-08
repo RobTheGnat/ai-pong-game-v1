@@ -1,0 +1,52 @@
+[gd_scene type="Node2D" format=3]
+
+[node name="Ball" type="CharacterBody2D"]
+script = SubResource("GDScript_1")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[sub_resource type="GDScript" id="GDScript_1"]
+script/source = "extends CharacterBody2D
+
+@export var speed = 300
+@export var max_speed = 400
+
+var direction = Vector2(1, 1).normalized()
+
+func _ready():
+	randomize_direction()
+
+func _physics_process(delta):
+	velocity = direction * speed
+	position += velocity * delta
+
+	check_bounds()
+
+func randomize_direction():
+	var angle = randf_range(-PI/4, PI/4)
+	direction = Vector2(randf_range(0, 1), randf_range(-1, 1)).normalized()
+	if randf() > 0.5:
+		direction.x = abs(direction.x)
+	else:
+		direction.x = -abs(direction.x)
+
+func check_bounds():
+	if position.y < 0 or position.y > get_viewport().get_visible_rect().size.y:
+		direction.y *= -1
+		position.y = clamp(position.y, 0, get_viewport().get_visible_rect().size.y)
+
+func reset_position():
+	position = get_viewport().get_visible_rect().size / 2
+	randomize_direction()
+	speed = 300
+
+func bounce(paddle_rect):
+	direction.x *= -1
+	speed = min(speed + 20, max_speed)
+"
